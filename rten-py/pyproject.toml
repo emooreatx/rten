@@ -1,0 +1,27 @@
+[project]
+name = "rten"
+description = "Machine learning runtime"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+readme = "README.md"
+dynamic = ["version"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "License :: OSI Approved :: Apache Software License",
+]
+
+[project.urls]
+Homepage = "https://github.com/robertknight/rten"
+Issues = "https://github.com/robertknight/rten/issues"
+
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+# Always build optimized. An unoptimized build of the runtime is too slow to be
+# useful, so there is no reason to default to Cargo's dev profile here.
+profile = "release"
+features = ["extension-module"]
+module-name = "rten._rten"
+python-source = "python"
